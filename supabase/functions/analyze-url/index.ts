@@ -1979,7 +1979,7 @@ Deno.serve(async (req) => {
     const waitTime = platformInfo.isSocialMedia ? 5000 : 3000;
 
     async function callFirecrawl(body: Record<string, unknown>) {
-      return await fetch('https://api.firecrawl.dev/v1/scrape', {
+      return await fetch('https://api.firecrawl.dev/v2/scrape', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${firecrawlApiKey}`,
