@@ -26,6 +26,7 @@ export type Database = {
           request_method: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           endpoint: string
@@ -61,6 +62,7 @@ export type Database = {
           updated_at: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           function_name: string
@@ -96,6 +98,7 @@ export type Database = {
           url: string
           url_domain: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details?: string | null
@@ -132,6 +135,7 @@ export type Database = {
           status: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           feed_type: string
@@ -168,6 +172,7 @@ export type Database = {
           threat_type: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -205,15 +210,16 @@ export type Database = {
           created_at: string
           expires_at: string
           id: string
-          result: Json
+          result: NonNullable<Json>
           url: string
           url_hash: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string
           id?: string
-          result: Json
+          result: NonNullable<Json>
           url: string
           url_hash: string
         }
@@ -221,7 +227,7 @@ export type Database = {
           created_at?: string
           expires_at?: string
           id?: string
-          result?: Json
+          result?: NonNullable<Json>
           url?: string
           url_hash?: string
         }
