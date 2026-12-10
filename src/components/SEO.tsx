@@ -9,6 +9,9 @@ interface SEOProps {
 
 export function SEO({ title, description, canonical, jsonLd }: SEOProps) {
   useEffect(() => {
+    //added from claude
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    const url = canonical ?? `https://trustworthycheck.com${path}`;
     // Update document title
     document.title = `${title} | TrustworthyCheck`;
 
@@ -22,22 +25,31 @@ export function SEO({ title, description, canonical, jsonLd }: SEOProps) {
     metaDescription.setAttribute('content', description);
 
     // Update or create canonical link
-    if (canonical) {
-      let canonicalLink = document.querySelector('link[rel="canonical"]');
-      if (!canonicalLink) {
-        canonicalLink = document.createElement('link');
-        canonicalLink.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalLink);
-      }
-      canonicalLink.setAttribute('href', canonical);
-    }
+  let canonicalLink = document.querySelector('link[rel="canonical"]');
+if (!canonicalLink) {
+  canonicalLink = document.createElement('link');
+  canonicalLink.setAttribute('rel', 'canonical');
+  document.head.appendChild(canonicalLink);
+}
+canonicalLink.setAttribute('href', url);
+   // if (canonical) // {
+      
+      ///let canonicalLink = document.querySelector('link[rel="canonical"]');
+      //if (!canonicalLink) {
+      //  canonicalLink = document.createElement('link');
+       // canonicalLink.setAttribute('rel', 'canonical');
+       // document.head.appendChild(canonicalLink);
+     // }
+    //  canonicalLink.setAttribute('href', canonical);
+  //  }
 
     // Update Open Graph tags
     const ogTags = [
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
       { property: 'og:type', content: 'website' },
-      ...(canonical ? [{ property: 'og:url', content: canonical }] : []),
+      { property: 'og:url', content: url },
+     // ...(canonical ? [{ property: 'og:url', content: canonical }] : []),
     ];
 
     ogTags.forEach(({ property, content }) => {
